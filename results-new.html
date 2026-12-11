@@ -1,231 +1,789 @@
+
 <!DOCTYPE html>
 <html lang="ps" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>احمدزي ښوونځی | د نمرو ثبت او مدیریت</title>
+<title>د نمرو مدیریت | احمدزي عالي لېسه</title>
+
 <style>
-:root{--green:#166534;--dark:#14532d;--bg:#f3f7f4;--line:#dce6de;--muted:#64748b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:#17231b;line-height:1.7}
-header{background:linear-gradient(135deg,var(--dark),#15803d);color:#fff;padding:22px 16px}
-.wrap{max-width:1050px;margin:auto}.header-inner{max-width:1050px;margin:auto}
-h1{font-size:clamp(23px,4vw,32px);margin:0}header p{margin:4px 0 0;color:#e5f4e8}
-main{max-width:1050px;margin:20px auto;padding:0 13px 30px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:16px;box-shadow:0 4px 16px #12351a0b}
-h2{font-size:19px;color:var(--dark);margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-label{display:block;font-size:13px;font-weight:bold;margin-bottom:5px}select,input{width:100%;min-height:43px;border:1px solid #cbd8ce;border-radius:9px;padding:9px 10px;background:white;color:#17231b;font:inherit}
-select:focus,input:focus{outline:2px solid #86c99b;border-color:var(--green)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.stat{text-align:center;background:#f0f8f1;border:1px solid #d6ead9;border-radius:11px;padding:10px}.stat strong{display:block;font-size:23px;color:var(--dark)}.stat span{font-size:12px;color:var(--muted)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}button{font:inherit;font-weight:bold;border:0;border-radius:9px;padding:10px 15px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.primary{background:var(--green);color:white}.secondary{background:#e7efe9;color:var(--dark)}
-.note{font-size:13px;color:var(--muted)}.message{display:none;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:10px;margin-bottom:14px}.message.success{display:block;background:#e9f8ec;color:#166534;border:1px solid #b8e3c0}.message.error{display:block;background:#fff0f0;color:#991b1b;border:1px solid #f3c3c3}.message.info{display:block;background:#eef6ff;color:#1d4ed8;border:1px solid #c9ddfb}
-.student-list{display:grid;gap:9px}.student-row{display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:12px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:12px}.student-info strong{display:block}.student-info small{display:block;color:var(--muted);font-size:12px}.warning{color:#a16207!important}.marks-area{display:grid;grid-template-columns:1fr auto;gap:5px;align-items:center}.marks-area label{grid-column:1/-1;margin:0}.marks-area input{min-width:0}.percentage,.grade-label{font-size:12px;color:var(--green);font-weight:bold}
-.empty{text-align:center;color:var(--muted);padding:22px 10px;background:#f8faf8;border:1px dashed var(--line);border-radius:10px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:right;padding:9px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f0f6f1;color:var(--dark);white-space:nowrap}footer{text-align:center;color:var(--muted);font-size:12px;padding:14px}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.student-row{grid-template-columns:1fr}}
-@media(max-width:430px){.grid{grid-template-columns:1fr}.card{padding:13px}.stats{gap:5px}.stat{padding:8px 3px}.stat strong{font-size:19px}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#173b63;color:white;text-align:center;padding:23px 10px}
+header h2{margin:0 0 8px;font-size:21px}
+header p{margin:0;color:#dbeafe;font-size:12px}
+.container{max-width:1100px;margin:auto;padding:14px}
+.panel{background:white;padding:16px;border-radius:13px;margin-bottom:14px;box-shadow:0 3px 12px #0000000a}
+h3{font-size:15px;margin:0 0 14px}
+label{display:block;font-size:12px;font-weight:bold;margin-bottom:7px;color:#475569}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:13px;background:white}
+input:focus,select:focus{outline:2px solid #bfdbfe;border-color:#2563eb}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+button{border:0;border-radius:8px;padding:11px 15px;font-family:inherit;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:#173b63;color:white}
+.secondary{background:#e2e8f0;color:#334155}
+.success{background:#dcfce7;color:#166534}
+.danger{background:#fee2e2;color:#991b1b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+#message{padding:12px;text-align:center;font-size:12px;color:#475569;background:#eaf1f8;border-radius:9px;margin-bottom:13px}
+#message.error{background:#fee2e2;color:#991b1b}
+#message.ok{background:#dcfce7;color:#166534}
+.student-list{display:grid;gap:9px}
+.student{display:flex;align-items:center;gap:12px;border:1px solid #e2e8f0;border-radius:10px;padding:12px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#e0ecfa;color:#173b63;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0}
+.student-info{flex:1;min-width:0;font-size:13px;line-height:2}
+.student-info small{display:block;color:#64748b}
+.view{background:#173b63;color:white;font-size:11px}
+.empty{text-align:center;padding:23px;background:#f8fafc;border-radius:9px;color:#64748b;font-size:13px}
+.hidden{display:none!important}
+.student-head{background:#173b63;color:white;padding:16px;border-radius:12px;margin-bottom:14px;line-height:2}
+.student-head h3{margin:0 0 5px}
+.student-head p{font-size:12px;margin:0;color:#dbeafe}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}
+th{background:#edf3fa;color:#173b63;padding:12px 8px;white-space:nowrap}
+td{padding:9px 7px;text-align:center;border-bottom:1px solid #e2e8f0}
+td input{min-width:75px;text-align:center;padding:9px}
+.subject-name{text-align:right;font-weight:bold}
+.save-btn{background:#173b63;color:white;font-size:11px;padding:8px 10px}
+.status{font-weight:bold;padding:5px 9px;border-radius:6px;display:inline-block;font-size:11px;white-space:nowrap}
+.pass{background:#dcfce7;color:#166534}
+.fail{background:#fee2e2;color:#991b1b}
+.conditional{background:#fef3c7;color:#92400e}
+.incomplete{background:#e2e8f0;color:#475569}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin:14px 0}
+.stat{background:#f8fafc;padding:13px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:22px;margin-bottom:5px}
+.stat span{font-size:11px;color:#64748b}
+.note{font-size:11px;line-height:2;background:#eff6ff;color:#1e40af;padding:12px;border-radius:8px;margin-top:12px}
+footer{text-align:center;padding:20px;color:#94a3b8;font-size:11px}
+.report-title{display:none}
+@media(max-width:500px){
+ .student{flex-wrap:wrap}
+ .view{margin-right:54px}
+ .container{padding:9px}
+}
+@media print{
+ body{background:white}
+ header{background:#173b63!important;color:white!important;print-color-adjust:exact}
+ .container{padding:0}
+ .search-panel,.student-list-section,.entry-section,.actions,footer,#message{display:none!important}
+ .panel{box-shadow:none;padding:5px}
+ .report-title{display:block;text-align:center;margin:15px 0}
+ .student-head{print-color-adjust:exact;background:#173b63!important;color:white!important}
+ .status,.note,th{print-color-adjust:exact}
+ .table-wrap{overflow:visible}
+ table{min-width:0;width:100%;font-size:10px}
+ th,td{padding:7px 3px}
+}
 </style>
 </head>
-<body>
-<header><div class="header-inner"><h1>احمدزي ښوونځی</h1><p>د ازموینو د نمرو ثبت او مدیریت</p></div></header>
-<main>
-<div id="message" class="message"></div>
-<section class="card">
-<h2>د ازموینې معلومات</h2>
-<div class="grid">
-<div><label for="className">ټولګی</label><select id="className"><option value="">صنفونه لوډ کېږي...</option></select></div>
-<div><label for="subject">مضمون</label><select id="subject" disabled><option value="">لومړی ټولګی وټاکئ</option></select></div>
-<div><label for="examName">د ازموینې ډول</label><select id="examName">
-<option value="څلور نیم‌میاشتنۍ ازموینه">څلور نیم‌میاشتنۍ ازموینه - له ۴۰</option>
-<option value="کلنۍ ازموینه">کلنۍ ازموینه - له ۶۰</option>
-<option value="میاشتنۍ ازموینه">میاشتنۍ ازموینه - له ۴۰</option>
-<option value="منځنۍ ازموینه">منځنۍ ازموینه - له ۴۰</option>
-<option value="ازمایښتي ازموینه">ازمایښتي ازموینه - له ۴۰</option>
-</select></div>
-<div><label for="examDate">د ازموینې نېټه</label><input id="examDate" type="date"></div>
-</div>
-<div class="stats">
-<div class="stat"><strong id="totalMarks">40</strong><span>د نمرو مجموعه</span></div>
-<div class="stat"><strong id="studentCount">0</strong><span>ټول زده‌کوونکي</span></div>
-<div class="stat"><strong id="savedCount">0</strong><span>د ثبت شویو نمرو شمېر</span></div>
-</div>
-<div class="actions"><button class="primary" id="loadButton" type="button">زده‌کوونکي او پخوانۍ نمرې ښکاره کړئ</button><button class="secondary" id="refreshButton" type="button">بیا تازه کول</button></div>
-<p class="note">نمرې ولیکئ؛ فیصدي او درجه په اتومات ډول محاسبه کېږي.</p>
-</section>
-<section class="card"><h2>د زده‌کوونکو نمرې</h2><div id="studentList" class="student-list"><div class="empty">لومړی ټولګی او مضمون وټاکئ.</div></div><div class="actions"><button class="primary" id="saveButton" type="button">نمرې خوندي کړئ</button></div></section>
-<section class="card">
-<h2>د ثبت شویو نمرو تاریخچه</h2>
-<div class="grid"><div><label for="historyExam">د ازموینې ډول</label><select id="historyExam">
-<option value="">ټولې ازموینې</option><option value="څلور نیم‌میاشتنۍ ازموینه">څلور نیم‌میاشتنۍ ازموینه</option><option value="کلنۍ ازموینه">کلنۍ ازموینه</option><option value="میاشتنۍ ازموینه">میاشتنۍ ازموینه</option><option value="منځنۍ ازموینه">منځنۍ ازموینه</option><option value="ازمایښتي ازموینه">ازمایښتي ازموینه</option>
-</select></div></div>
-<div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>زده‌کوونکی</th><th>مضمون</th><th>ازموینه</th><th>نېټه</th><th>نمرې</th><th>فیصدي</th><th>درجه</th></tr></thead><tbody id="historyBody"><tr><td colspan="7">لومړی ټولګی وټاکئ.</td></tr></tbody></table></div>
-</section>
-</main><footer>احمدزي ښوونځی — د نمرو د ثبت او مدیریت سیستم</footer>
-<script>
-'use strict';
-const SUPABASE_URL='https://oaxmnfnaqhdvnykawvyh.supabase.co';
-const SUPABASE_KEY='sb_publishable_I6B4jSPL1L88rYKbhpitzw_8erhz3L7';
-const $=id=>document.getElementById(id);
-let allClasses=[],allStudents=[],allSubjects=[];
 
-async function apiRequest(path,options={}){
- const headers={apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',...(options.headers||{})};
- const res=await fetch(SUPABASE_URL+'/rest/v1/'+path,{...options,headers});
- if(!res.ok)throw new Error('HTTP '+res.status+' — '+await res.text());
- if(res.status===204)return null;
- const txt=await res.text();return txt?JSON.parse(txt):null;
+<body>
+
+<header>
+<h2>احمدزي عالي لېسه</h2>
+<p>د زده‌کوونکو د نمرو ثبت، محاسبه او کارنامه</p>
+</header>
+
+<div class="container">
+
+<div class="panel search-panel">
+<h3>د زده‌کوونکي لټون</h3>
+
+<div class="filters">
+<div>
+<label>ټولګی</label>
+<select id="classFilter">
+<option value="">ټول ټولګي</option>
+</select>
+</div>
+
+<div>
+<label>د لټون ډول</label>
+<select id="searchType">
+<option value="all">ټول معلومات</option>
+<option value="name">د زده‌کوونکي نوم</option>
+<option value="father">د پلار نوم</option>
+<option value="code">کوډ</option>
+<option value="id">ID</option>
+</select>
+</div>
+
+<div>
+<label>لټون</label>
+<input id="searchInput" placeholder="نوم، کوډ یا ID">
+</div>
+
+<div>
+<label>تعلیمي کال</label>
+<input id="academicYear" value="2026-2027">
+</div>
+</div>
+
+<div class="actions">
+<button class="primary" onclick="searchStudents()">زده‌کوونکي ولټوه</button>
+<button class="secondary" onclick="resetSearch()">پاکول</button>
+</div>
+</div>
+
+<div id="message">معلومات ترلاسه کېږي...</div>
+
+<div class="panel student-list-section">
+<h3>د زده‌کوونکو لېست</h3>
+<div id="studentList" class="student-list">
+<div class="empty">معلومات ترلاسه کېږي...</div>
+</div>
+</div>
+
+<div id="workSection" class="hidden">
+
+<div class="actions">
+<button class="secondary" onclick="backToSearch()">بېرته</button>
+<button class="success" onclick="window.print()">کارنامه چاپ کړه</button>
+</div>
+
+<div class="student-head" id="studentHead"></div>
+
+<div class="panel entry-section">
+<h3>د نمرو ثبت او اصلاح</h3>
+
+<div class="note">
+څلور نیم‌میاشتنۍ ازموینه له ۴۰ نمرو څخه ده، د کامیابۍ حد یې ۱۶ دی.
+کلنۍ ازموینه له ۶۰ نمرو څخه ده، د کامیابۍ حد یې ۲۴ دی.
+<br>
+تشې خانې د پخوانیو نمرو د حذف معنا نه لري؛ یوازې داخلې شوې نمرې ثبتېږي.
+</div>
+
+<div class="actions">
+<button class="primary" id="saveAllBtn" onclick="saveAll()">ټولې نمرې ثبت کړه</button>
+<button class="secondary" onclick="refreshReport()">راپور تازه کړه</button>
+</div>
+
+<div id="entryTable" class="table-wrap" style="margin-top:14px"></div>
+</div>
+
+<div class="panel">
+<div class="report-title">
+<h2>احمدزي عالي لېسه</h2>
+<h3>د زده‌کوونکي انفرادي کارنامه</h3>
+</div>
+
+<h3>د زده‌کوونکي راپور</h3>
+<div id="summary"></div>
+<div id="reportTable" class="table-wrap"></div>
+<div id="finalResult"></div>
+</div>
+
+</div>
+</div>
+
+<footer>احمدزي عالي لېسه | د نمرو مدیریت سیستم</footer>
+
+<script>
+const SUPABASE_URL="https://oaxmnfnaqhdvnykawvyh.supabase.co";
+const SUPABASE_KEY="sb_publishable_I6B4jSPL1L88rYKbhpitzw_8erhz3L7";
+const API=SUPABASE_URL+"/rest/v1/";
+
+const HEADERS={
+ apikey:SUPABASE_KEY,
+ Authorization:"Bearer "+SUPABASE_KEY,
+ "Content-Type":"application/json"
+};
+
+let students=[];
+let classes=[];
+let subjects=[];
+let currentStudent=null;
+let currentResults=[];
+let currentSubjects=[];
+let year="2026-2027";
+let busy=false;
+
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[c]);
 }
-function message(txt,type='info'){
- const el=$('message');el.textContent=txt;el.className='message '+type;el.style.display='block';
- clearTimeout(message.timer);message.timer=setTimeout(()=>el.style.display='none',8000);
+
+function message(t,type=""){
+ const el=document.getElementById("message");
+ el.textContent=t;
+ el.className=type;
 }
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function fmt(v){const n=Number(v);return Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'0';}
-function clsSelected(){const o=$('className').selectedOptions[0];return{name:$('className').value,code:o?.dataset.code||'',id:o?.dataset.id||''};}
-function sameClass(value,cls){const v=String(value??'').trim().toLowerCase();return !!v&&[cls.name,cls.code].some(x=>String(x??'').trim().toLowerCase()===v);}
-function totalMarks(){return $('examName').value==='کلنۍ ازموینه'?60:40;}
-function gradeFor(p){if(p>=90)return'A';if(p>=80)return'B';if(p>=70)return'C';if(p>=60)return'D';if(p>=40)return'E';return'F';}
-function updateExamTotal(){$('totalMarks').textContent=totalMarks();document.querySelectorAll('.marks').forEach(calculatePercentage);}
-function calculatePercentage(input){
- const out=input.closest('.student-row')?.querySelector('.percentage'),g=input.closest('.student-row')?.querySelector('.grade-label'),total=totalMarks();
- if(!out)return;
- if(input.value===''||!Number.isFinite(Number(input.value))||Number(input.value)<0||Number(input.value)>total){out.textContent='—';if(g)g.textContent='—';return;}
- const p=Number(input.value)/total*100;out.textContent=fmt(p)+'%';if(g)g.textContent=gradeFor(p);
+
+async function get(table,params={}){
+ const query=new URLSearchParams(params);
+ const r=await fetch(API+table+"?"+query.toString(),{
+  headers:HEADERS
+ });
+ if(!r.ok)throw Error(table+": "+await r.text());
+ return r.json();
 }
-async function loadClasses(){
- const sel=$('className');sel.disabled=true;sel.innerHTML='<option value="">صنفونه لوډ کېږي...</option>';
+
+async function init(){
  try{
-  // select=* ځکه د صنف د نوم کالم ممکن name، class_name يا بل نوم ولري.
-  allClasses=await apiRequest('classes?select=*&order=id.asc');
-  if(!Array.isArray(allClasses))allClasses=[];
-  sel.innerHTML='<option value="">صنف انتخاب کړئ</option>';
-  allClasses.forEach(c=>{
-   const id=c.id??c.class_id??'';
-   const code=c.code??c.class_code??'';
-   const name=c.name??c.class_name??c.title??code??('صنف '+id);
-   const op=document.createElement('option');
-   op.value=String(name);op.textContent=String(name)+(code&&name!==code?' ('+code+')':'');
-   op.dataset.code=String(code);op.dataset.id=String(id);sel.appendChild(op);
+  message("د ډیټابېس معلومات ترلاسه کېږي...");
+
+  [classes,students,subjects]=await Promise.all([
+   get("classes",{
+    select:"id,code,name",
+    order:"id.asc",
+    limit:"2000"
+   }),
+   get("students",{
+    select:"id,name,father,class,code,is_active",
+    order:"id.asc",
+    limit:"5000"
+   }),
+   get("subjects",{
+    select:"id,subject_id,name,class",
+    order:"id.asc",
+    limit:"5000"
+   })
+  ]);
+
+  students=students.filter(s=>s.is_active!==false);
+
+  const select=document.getElementById("classFilter");
+
+  classes.forEach(c=>{
+   const o=document.createElement("option");
+   o.value=c.name;
+   o.textContent=c.name+" ("+c.code+")";
+   select.appendChild(o);
   });
-  sel.disabled=false;
-  if(!allClasses.length){sel.innerHTML='<option value="">صنفونه ونه موندل شول</option>';message('د classes جدول څخه معلومات نه دي ترلاسه شوي.','error');}
- }catch(e){sel.innerHTML='<option value="">د صنفونو په لوډ کې ستونزه ده</option>';message('د صنفونو لېست نه لوډېږي:\n'+e.message,'error');console.error(e);}
-}
-async function loadSubjects(){
- const cls=clsSelected(),sel=$('subject');
- sel.disabled=true;sel.innerHTML='<option value="">مضمونونه لوډ کېږي...</option>';
- $('studentList').innerHTML='<div class="empty">لومړی مضمونونه لوډ کېږي...</div>';
- if(!cls.name){sel.innerHTML='<option value="">لومړی ټولګی وټاکئ</option>';return;}
- try{
-  // select=* د کالم نومونو د توپير له امله د Query د ناکامېدو مخه نيسي.
-  allSubjects=await apiRequest('subjects?select=*&order=id.asc');
-  const textMatch=(a,b)=>String(a??'').trim().toLowerCase()!==''&&String(a).trim().toLowerCase()===String(b??'').trim().toLowerCase();
-  const rows=allSubjects.filter(s=>{
-   const linkedId=s.class_id??s.classes_id??s.classId;
-   const idMatch=linkedId!==null&&linkedId!==undefined&&String(linkedId)!==''&&String(linkedId)===String(cls.id);
-   const classMatch=[s.class,s.class_name,s.class_code,s.className,s.classCode].some(v=>textMatch(v,cls.name)||textMatch(v,cls.code));
-   return idMatch||classMatch;
-  });
-  const nameOf=s=>s.name??s.subject_name??s.subject??s.title??'';
-  const codeOf=s=>s.code??s.subject_code??'';
-  sel.innerHTML='<option value="">مضمون انتخاب کړئ</option>';
-  const seen=new Set();
-  rows.forEach(s=>{
-   const name=String(nameOf(s)).trim();
-   if(!name)return;
-   const key=name.toLowerCase();if(seen.has(key))return;seen.add(key);
-   const o=document.createElement('option');o.value=name;
-   const code=String(codeOf(s)||'');o.textContent=name+(code?' ('+code+')':'');
-   o.dataset.id=String(s.id??s.subject_id??'');o.dataset.code=code;sel.appendChild(o);
-  });
-  sel.disabled=false;
-  if(!seen.size){
-   sel.innerHTML='<option value="">د دې صنف مضمون ونه موندل شو</option>';
-   const sample=allSubjects.slice(0,3).map(s=>JSON.stringify({id:s.id,subject_id:s.subject_id,name:s.name,subject_name:s.subject_name,class_id:s.class_id,class:s.class,class_name:s.class_name,class_code:s.class_code})).join(' | ');
-   message('د مضمونونو جدول ولوستل شو، خو د ټاکل شوي صنف سره سمون ونه موندل شو. صنف ID: '+cls.id+'، صنف: '+cls.name+'، کوډ: '+cls.code+'. د مضمونونو د جدول د کالمونو نمونه: '+(sample||'جدول تش دی'),'error');
-  }
+
+  document.getElementById("studentList").innerHTML=
+   '<div class="empty">د زده‌کوونکي نوم یا ID ولټوئ.</div>';
+
+  message(
+   "سیستم چمتو دی. زده‌کوونکي: "+students.length+
+   " | ټولګي: "+classes.length+
+   " | مضامین: "+subjects.length,
+   "ok"
+  );
+
  }catch(e){
-  sel.innerHTML='<option value="">مضمونونه نه لوډېږي</option>';
-  message('د subjects جدول د لوستلو خطا:\n'+e.message,'error');console.error(e);
+  console.error(e);
+  message("د معلوماتو ترلاسه کولو ستونزه: "+e.message,"error");
  }
 }
-async function fetchResults(cls,subject='',exam='',$date=''){
- const p=new URLSearchParams({select:'id,student_id,class,subject,exam_name,exam_date,marks,total_marks,percentage,grade',order:'exam_date.desc,id.desc',limit:'1000'});
- if(subject)p.set('subject','eq.'+subject);
- if(exam)p.set('exam_name','eq.'+exam);
- if($date)p.set('exam_date','eq.'+$date);
- const rows=await apiRequest('results?'+p.toString());
- return rows.filter(r=>sameClass(r.class,cls));
+
+function getClass(student){
+ return classes.find(c=>
+  String(c.name)===String(student.class)||
+  String(c.code)===String(student.class)
+ );
 }
-async function loadStudents(){
- const cls=clsSelected(),subject=$('subject').value,exam=$('examName').value,date=$('examDate').value;
- $('studentList').innerHTML='';$('savedCount').textContent='0';
- if(!cls.name||!subject||!date){$('studentList').innerHTML='<div class="empty">ټولګی، مضمون او نېټه وټاکئ.</div>';$('studentCount').textContent='0';return;}
- try{
-  allStudents=await apiRequest('students?select=id,code,name,father,class,is_active&order=id.asc');
-  const students=allStudents.filter(s=>s.is_active!==false&&sameClass(s.class,cls));
-  const results=await fetchResults(cls,subject,exam,date);
-  const map=new Map();results.forEach(r=>{if(!map.has(String(r.student_id)))map.set(String(r.student_id),r);});
-  $('studentCount').textContent=students.length;$('savedCount').textContent=results.length;
-  if(!students.length){$('studentList').innerHTML='<div class="empty">د دې صنف لپاره زده‌کوونکي ونه موندل شول. د students جدول په class کالم کې باید د صنف نوم یا کوډ وي. ټاکل شوی صنف: '+esc(cls.name)+(cls.code?' ('+esc(cls.code)+')':'')+'</div>';return;}
-  $('studentList').innerHTML=students.map((s,i)=>{
-   const r=map.get(String(s.id)),same=r&&Number(r.total_marks)===totalMarks();
-   return `<div class="student-row"><div class="student-info"><strong>${i+1}. ${esc(s.name||'بې نومه')}</strong><small>د پلار نوم: ${esc(s.father||'—')}${s.code?' | کوډ: '+esc(s.code):''}</small>${r&&!same?'<small class="warning">پخوانی ریکارډ شته، خو د نمرو مجموعه توپیر لري؛ د تکراري ثبت د مخنیوي لپاره یې وڅېړئ.</small>':''}</div><div class="marks-area"><label>نمرې / فیصدي / درجه</label><input class="marks" type="number" min="0" max="${totalMarks()}" step="0.01" placeholder="له 0 تر ${totalMarks()}" value="${same?esc(r.marks):''}" data-student-id="${esc(s.id)}" data-result-id="${r?esc(r.id):''}" data-same-total="${same?'yes':'no'}"><span class="percentage">${same?fmt(r.percentage)+'%':'—'}</span><span class="grade-label">${same?esc(r.grade||'—'):'—'}</span></div></div>`;
-  }).join('');
-  document.querySelectorAll('.marks').forEach(i=>i.addEventListener('input',()=>calculatePercentage(i)));
- }catch(e){console.error(e);$('studentList').innerHTML='<div class="empty">د زده‌کوونکو معلومات نه لوډېږي.</div>';message('د زده‌کوونکو ستونزه:\n'+e.message,'error');}
+
+function getClassCode(student){
+ const c=getClass(student);
+ return c?.code||student.class;
 }
-async function saveResults(){
- const cls=clsSelected(),subject=$('subject').value,exam=$('examName').value,date=$('examDate').value,total=totalMarks();
- if(!cls.name||!subject||!date){message('لومړی ټولګی، مضمون او نېټه وټاکئ.','error');return;}
- const inputs=[...document.querySelectorAll('.marks')].filter(i=>i.value.trim()!=='');
- if(!inputs.length){message('د ثبت لپاره نمرې ولیکئ.','error');return;}
- for(const i of inputs){const n=Number(i.value);if(!Number.isFinite(n)||n<0||n>total){message('نمرې باید له صفر څخه تر '+total+' پورې وي.','error');i.focus();return;}if(i.dataset.resultId&&i.dataset.sameTotal!=='yes'){message('د یوه زده‌کوونکي پخوانی ریکارډ له اوسني ټول نمرو سره توپیر لري؛ د تکراري ثبت د مخنیوي لپاره لومړی یې وڅېړئ.','error');i.focus();return;}}
- const btn=$('saveButton');btn.disabled=true;btn.textContent='نمرې ثبتېږي...';let ok=0,fail=0;
+
+function searchStudents(){
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ const type=document.getElementById("searchType").value;
+ const cls=document.getElementById("classFilter").value;
+
+ const list=students.filter(s=>{
+  const c=getClass(s);
+  const classMatch=!cls||
+   String(s.class)===cls||
+   String(c?.name)===cls||
+   String(c?.code)===cls;
+
+  if(!classMatch)return false;
+  if(!q)return true;
+
+  const fields={
+   name:String(s.name||"").toLowerCase(),
+   father:String(s.father||"").toLowerCase(),
+   code:String(s.code||"").toLowerCase(),
+   id:String(s.id).toLowerCase()
+  };
+
+  return type==="all"
+   ?Object.values(fields).some(v=>v.includes(q))
+   :fields[type].includes(q);
+ });
+
+ const box=document.getElementById("studentList");
+ box.innerHTML="";
+
+ if(!list.length){
+  box.innerHTML='<div class="empty">زده‌کوونکی پیدا نه شو.</div>';
+  message("د لټون پایله ونه موندل شوه.");
+  return;
+ }
+
+ list.forEach(s=>{
+  const d=document.createElement("div");
+  d.className="student";
+  d.innerHTML=`
+   <div class="avatar">${esc((s.name||"?")[0])}</div>
+   <div class="student-info">
+    <strong>${esc(s.name)}</strong>
+    <small>د پلار نوم: ${esc(s.father)} | ټولګی: ${esc(s.class)} | ID: ${esc(s.id)}</small>
+   </div>
+   <button class="view">نمري / راپور</button>
+  `;
+  d.querySelector("button").onclick=()=>openStudent(s);
+  box.appendChild(d);
+ });
+
+ message("پیدا شوي زده‌کوونکي: "+list.length,"ok");
+}
+
+function resetSearch(){
+ document.getElementById("searchInput").value="";
+ document.getElementById("classFilter").value="";
+ document.getElementById("searchType").value="all";
+ document.getElementById("studentList").innerHTML=
+  '<div class="empty">زده‌کوونکی ولټوئ.</div>';
+ message("فلټرونه پاک شول.");
+}
+
+function subjectName(s){
+ return s.name||s.Name||s.subject_name||"بې نومه";
+}
+
+function findSubjects(student){
+ const code=getClassCode(student);
+ return subjects.filter(s=>
+  String(s.class)===String(code)||
+  String(s.class)===String(student.class)
+ );
+}
+
+async function openStudent(student){
+ if(busy)return;
+
  try{
-  // Fetch existing rows for this class/subject/exam/date to avoid duplicate inserts.
-  const existing=await fetchResults(cls,subject,exam,date);
-  for(const input of inputs){
-   const marks=Number(input.value),percentage=Number((marks/total*100).toFixed(2));
-   const payload={student_id:Number(input.dataset.studentId),class:cls.name,subject,exam_name:exam,exam_date:date,marks,total_marks:total,percentage,grade:gradeFor(percentage)};
-   try{
-    const old=input.dataset.resultId?existing.find(r=>String(r.id)===String(input.dataset.resultId)):existing.find(r=>String(r.student_id)===String(payload.student_id));
-    if(old){
-     if(Number(old.total_marks)!==total){fail++;continue;}
-     await apiRequest('results?id=eq.'+encodeURIComponent(old.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(payload)});
-    }else{
-     await apiRequest('results',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(payload)});
-    }
-    ok++;
-   }catch(e){console.error(e);fail++;}
+  currentStudent=student;
+  year=document.getElementById("academicYear").value.trim();
+
+  if(!year)throw Error("تعلیمي کال ولیکئ.");
+
+  message("د زده‌کوونکي معلومات ترلاسه کېږي...");
+
+  currentSubjects=findSubjects(student);
+
+  if(!currentSubjects.length){
+   throw Error("د دې ټولګي لپاره مضمونونه پیدا نه شول. د subjects جدول د class ارزښت وګورئ.");
   }
-  message(fail===0?'بریالي شو! د '+ok+' زده‌کوونکو نمرې ثبت شوې.':'د '+ok+' ریکارډونو نمرې ثبت شوې؛ د '+fail+' ریکارډونو په ثبت کې ستونزه وه.',''+(fail===0?'success':'error'));
-  await loadStudents();await loadHistory();
- }catch(e){message('د نمرو د ثبت ستونزه:\n'+e.message,'error');}
- finally{btn.disabled=false;btn.textContent='نمرې خوندي کړئ';}
+
+  currentResults=await get("exam_results",{
+   select:"*",
+   student_id:"eq."+student.id,
+   academic_year:"eq."+year,
+   order:"id.asc",
+   limit:"5000"
+  });
+
+  document.querySelector(".student-list-section").classList.add("hidden");
+  document.getElementById("workSection").classList.remove("hidden");
+
+  document.getElementById("studentHead").innerHTML=`
+   <h3>${esc(student.name)}</h3>
+   <p>د پلار نوم: ${esc(student.father)}</p>
+   <p>ټولګی: ${esc(student.class)} | د زده‌کوونکي ID: ${esc(student.id)}</p>
+   <p>تعلیمي کال: ${esc(year)}</p>
+  `;
+
+  renderEntry();
+  renderReport();
+  message("د زده‌کوونکي معلومات چمتو شول.","ok");
+
+ }catch(e){
+  console.error(e);
+  message("ستونزه: "+e.message,"error");
+ }
 }
-async function loadHistory(){
- const cls=clsSelected(),exam=$('historyExam').value,body=$('historyBody');
- if(!cls.name){body.innerHTML='<tr><td colspan="7">لومړی ټولګی وټاکئ.</td></tr>';return;}
- body.innerHTML='<tr><td colspan="7">تاریخچه لوډ کېږي...</td></tr>';
+
+function findMark(subjectId,type){
+ return currentResults.find(r=>
+  Number(r.subject_id)===Number(subjectId)&&
+  r.exam_type===type
+ );
+}
+
+function renderEntry(){
+ const box=document.getElementById("entryTable");
+
+ if(!currentSubjects.length){
+  box.innerHTML='<div class="empty">مضمونونه نشته.</div>';
+  return;
+ }
+
+ box.innerHTML=`
+ <table>
+ <thead>
+ <tr>
+ <th>مضمون</th>
+ <th>څلور نیم‌میاشتنۍ / ۴۰</th>
+ <th>کلنۍ / ۶۰</th>
+ <th>عملیات</th>
+ </tr>
+ </thead>
+ <tbody>
+ ${currentSubjects.map(s=>{
+  const q=findMark(s.id,"quarterly");
+  const a=findMark(s.id,"annual");
+
+  return `
+  <tr>
+   <td class="subject-name">${esc(subjectName(s))}</td>
+   <td>
+    <input type="number" min="0" max="40" step="0.5"
+     class="quarter" data-id="${s.id}"
+     value="${q?esc(q.marks):""}" placeholder="له ۴۰">
+   </td>
+   <td>
+    <input type="number" min="0" max="60" step="0.5"
+     class="annual" data-id="${s.id}"
+     value="${a?esc(a.marks):""}" placeholder="له ۶۰">
+   </td>
+   <td>
+    <button class="save-btn" onclick="saveSubject(${s.id})">ثبت</button>
+   </td>
+  </tr>`;
+ }).join("")}
+ </tbody>
+ </table>`;
+}
+
+function getInput(selector,id){
+ return document.querySelector(
+  selector+'[data-id="'+id+'"]'
+ );
+}
+
+function validateInput(input,max,label){
+ if(!input||input.value.trim()==="")return null;
+
+ const n=Number(input.value);
+
+ if(!Number.isFinite(n)||n<0||n>max){
+  throw Error(label+" باید د ۰ او "+max+" ترمنځ وي.");
+ }
+
+ return n;
+}
+
+function getGrade(marks,total){
+ const passMark=total===40?16:24;
+ return Number(marks)>=passMark?"کامیاب":"ناکام";
+}
+
+function makePayload(subjectId,qv,av){
+ const subject=currentSubjects.find(s=>
+  Number(s.id)===Number(subjectId)
+ );
+
+ if(!subject)throw Error("مضمون پیدا نه شو.");
+
+ const payload=[];
+
+ if(qv!==null){
+  payload.push({
+   student_id:currentStudent.id,
+   subject_id:subject.id,
+   class:currentStudent.class,
+   exam_type:"quarterly",
+   academic_year:year,
+   marks:qv,
+   total_marks:40,
+   percentage:Number((qv/40*100).toFixed(2)),
+   grade:getGrade(qv,40)
+  });
+ }
+
+ if(av!==null){
+  payload.push({
+   student_id:currentStudent.id,
+   subject_id:subject.id,
+   class:currentStudent.class,
+   exam_type:"annual",
+   academic_year:year,
+   marks:av,
+   total_marks:60,
+   percentage:Number((av/60*100).toFixed(2)),
+   grade:getGrade(av,60)
+  });
+ }
+
+ return payload;
+}
+
+async function upsertRows(payload){
+ if(!payload.length)return;
+
+ const url=API+"exam_results?on_conflict="+
+  "student_id,subject_id,exam_type,academic_year";
+
+ const r=await fetch(url,{
+  method:"POST",
+  headers:{
+   ...HEADERS,
+   Prefer:"resolution=merge-duplicates,return=representation"
+  },
+  body:JSON.stringify(payload)
+ });
+
+ if(!r.ok){
+  throw Error("Supabase د نمرو ثبت ونه مانه: "+await r.text());
+ }
+
+ return r.json();
+}
+
+async function saveSubject(subjectId){
+ if(busy)return;
+
  try{
-  const results=await fetchResults(cls,'',exam,'');
-  if(!results.length){body.innerHTML='<tr><td colspan="7">تر اوسه نمرې نه دي ثبت شوې.</td></tr>';return;}
-  const students=await apiRequest('students?select=id,name,father&order=id.asc');
-  const byId=new Map(students.map(s=>[String(s.id),s]));
-  body.innerHTML=results.map(r=>{const s=byId.get(String(r.student_id))||{};return `<tr><td>${esc(s.name||'—')}</td><td>${esc(r.subject||'—')}</td><td>${esc(r.exam_name||'—')}</td><td>${esc(r.exam_date||'—')}</td><td>${fmt(r.marks)} / ${fmt(r.total_marks)}</td><td>${fmt(r.percentage)}%</td><td>${esc(r.grade||'—')}</td></tr>`;}).join('');
- }catch(e){body.innerHTML='<tr><td colspan="7">د تاریخچې ستونزه رامنځته شوه.</td></tr>';message('د تاریخچې ستونزه:\n'+e.message,'error');}
+  busy=true;
+
+  const qv=validateInput(
+   getInput(".quarter",subjectId),40,"څلور نیم‌میاشتنۍ نمرې"
+  );
+
+  const av=validateInput(
+   getInput(".annual",subjectId),60,"کلنۍ نمرې"
+  );
+
+  if(qv===null&&av===null){
+   throw Error("لږ تر لږه یوه نمره ولیکئ.");
+  }
+
+  const payload=makePayload(subjectId,qv,av);
+  await upsertRows(payload);
+  await refreshData();
+
+  message("د مضمون نمرې په بریالیتوب ثبت شوې.","ok");
+
+ }catch(e){
+  console.error(e);
+  message(e.message,"error");
+ }finally{
+  busy=false;
+ }
 }
-async function refreshAll(){await loadClasses();if($('className').value){await loadSubjects();await loadStudents();await loadHistory();}}
-document.addEventListener('DOMContentLoaded',async()=>{
- const d=new Date();$('examDate').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
- $('className').addEventListener('change',async()=>{await loadSubjects();await loadStudents();await loadHistory();});
- $('subject').addEventListener('change',loadStudents);
- $('examName').addEventListener('change',async()=>{updateExamTotal();await loadStudents();});
- $('examDate').addEventListener('change',loadStudents);
- $('historyExam').addEventListener('change',loadHistory);
- $('loadButton').addEventListener('click',async()=>{await loadStudents();await loadHistory();});
- $('refreshButton').addEventListener('click',refreshAll);
- $('saveButton').addEventListener('click',saveResults);
- updateExamTotal();await loadClasses();
+
+async function saveAll(){
+ if(busy)return;
+
+ try{
+  busy=true;
+
+  const btn=document.getElementById("saveAllBtn");
+  btn.disabled=true;
+  btn.textContent="نمرې ثبتېږي...";
+
+  const payload=[];
+
+  for(const s of currentSubjects){
+   const qv=validateInput(
+    getInput(".quarter",s.id),40,"څلور نیم‌میاشتنۍ نمرې"
+   );
+
+   const av=validateInput(
+    getInput(".annual",s.id),60,"کلنۍ نمرې"
+   );
+
+   payload.push(...makePayload(s.id,qv,av));
+  }
+
+  if(!payload.length){
+   throw Error("هېڅ نوې نمرې نه دي داخلې شوې.");
+  }
+
+  await upsertRows(payload);
+  await refreshData();
+
+  message("ټولې داخلې شوې نمرې ثبت شوې.","ok");
+
+ }catch(e){
+  console.error(e);
+  message("د ثبت ستونزه: "+e.message,"error");
+ }finally{
+  busy=false;
+  const btn=document.getElementById("saveAllBtn");
+  btn.disabled=false;
+  btn.textContent="ټولې نمرې ثبت کړه";
+ }
+}
+
+async function refreshData(){
+ currentResults=await get("exam_results",{
+  select:"*",
+  student_id:"eq."+currentStudent.id,
+  academic_year:"eq."+year,
+  order:"id.asc",
+  limit:"5000"
+ });
+
+ renderEntry();
+ renderReport();
+}
+
+async function refreshReport(){
+ if(!currentStudent)return;
+
+ try{
+  message("راپور تازه کېږي...");
+  await refreshData();
+  message("راپور تازه شو.","ok");
+ }catch(e){
+  message("د راپور ستونزه: "+e.message,"error");
+ }
+}
+
+function renderReport(){
+ const box=document.getElementById("reportTable");
+
+ let failed=0;
+ let complete=0;
+ let incomplete=0;
+ let totalQ=0;
+ let totalA=0;
+ let qCount=0;
+ let aCount=0;
+
+ const rows=currentSubjects.map(s=>{
+  const q=findMark(s.id,"quarterly");
+  const a=findMark(s.id,"annual");
+
+  if(q){
+   totalQ+=Number(q.marks);
+   qCount++;
+  }
+
+  if(a){
+   totalA+=Number(a.marks);
+   aCount++;
+  }
+
+  let status="نیمګړی";
+  let cls="incomplete";
+  let combined="—";
+
+  if(q&&a){
+   complete++;
+
+   const qMarks=Number(q.marks);
+   const aMarks=Number(a.marks);
+
+   combined=(qMarks+aMarks)+"/100";
+
+   if(qMarks<16||aMarks<24){
+    failed++;
+    status="ناکام";
+    cls="fail";
+   }else{
+    status="کامیاب";
+    cls="pass";
+   }
+  }else{
+   incomplete++;
+  }
+
+  return `
+  <tr>
+   <td class="subject-name">${esc(subjectName(s))}</td>
+   <td>${q?esc(q.marks):"—"}</td>
+   <td>${a?esc(a.marks):"—"}</td>
+   <td>${combined}</td>
+   <td><span class="status ${cls}">${status}</span></td>
+  </tr>`;
+ });
+
+ box.innerHTML=`
+ <table>
+ <thead>
+ <tr>
+ <th>شمېره</th>
+ <th>مضمون</th>
+ <th>څلور نیم‌میاشتنۍ /۴۰</th>
+ <th>کلنۍ /۶۰</th>
+ <th>مجموعه /۱۰۰</th>
+ <th>پایله</th>
+ </tr>
+ </thead>
+ <tbody>
+ ${rows.map((r,i)=>r.replace(
+  '<td class="subject-name">',
+  '<td>'+(i+1)+'</td><td class="subject-name">'
+ )).join("")}
+ </tbody>
+ </table>`;
+
+ const percentage=(qCount+aCount)>0
+  ?((totalQ+totalA)/(qCount*40+aCount*60)*100).toFixed(2)
+  :0;
+
+ document.getElementById("summary").innerHTML=`
+ <div class="summary">
+  <div class="stat">
+   <strong>${currentSubjects.length}</strong>
+   <span>ټول مضامین</span>
+  </div>
+  <div class="stat">
+   <strong>${complete}</strong>
+   <span>بشپړ مضامین</span>
+  </div>
+  <div class="stat">
+   <strong>${incomplete}</strong>
+   <span>نیمګړي مضامین</span>
+  </div>
+  <div class="stat">
+   <strong>${failed}</strong>
+   <span>ناکام مضامین</span>
+  </div>
+  <div class="stat">
+   <strong>${percentage}%</strong>
+   <span>د ثبت شویو نمرو سلنه</span>
+  </div>
+  <div class="stat">
+   <strong>${totalQ+totalA}</strong>
+   <span>د ثبت شویو نمرو مجموعه</span>
+  </div>
+ </div>`;
+
+ let finalText="";
+
+ if(incomplete>0){
+  finalText=`
+   <span class="status incomplete">پایله لا بشپړه نه ده</span>
+   <p>د ټولو مضامینو د دواړو ازموینو نمرې باید ثبت شي.</p>`;
+ }else if(failed===0){
+  finalText='<span class="status pass">وروستۍ پایله: کامیاب</span>';
+ }else if(failed<=2){
+  finalText='<span class="status conditional">وروستۍ پایله: مشروط</span>';
+ }else{
+  finalText='<span class="status fail">وروستۍ پایله: ناکام</span>';
+ }
+
+ document.getElementById("finalResult").innerHTML=`
+ <div class="note">
+ <strong>د زده‌کوونکي وروستۍ پایله</strong><br>
+ ${finalText}
+ <br>
+ یادونه: په څلور نیم‌میاشتنۍ کې ۱۶ او پورته، او په کلنۍ کې ۲۴ او پورته نمرې کامیابي ده.
+ د یوه مضمون د دواړو ازموینو د کامیابۍ شرط باید پوره شي.
+ </div>`;
+}
+
+function backToSearch(){
+ document.getElementById("workSection").classList.add("hidden");
+ document.querySelector(".student-list-section").classList.remove("hidden");
+ message("د زده‌کوونکو لېست ته راستون شو.");
+}
+
+document.getElementById("searchInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")searchStudents();
 });
-</script>
-</body>
-</html>
+
+document.getElementById("classFilter").addEventListener("c
