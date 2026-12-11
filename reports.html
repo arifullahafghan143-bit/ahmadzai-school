@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>د حاضري راپورونه | احمدزي ښوونځی</title>
+<title>د حاضري راپور | احمدزي ښوونځی</title>
 
 <style>
 *{box-sizing:border-box}
@@ -19,39 +19,41 @@ body{
 header{
  background:#173b63;
  color:white;
- padding:22px 15px;
+ padding:22px 12px;
  text-align:center;
 }
 
-header h2{margin:0 0 8px;font-size:21px}
+header h2{margin:0 0 7px;font-size:21px}
 header p{margin:0;font-size:12px;color:#dbeafe}
 
 .container{
- max-width:1100px;
+ max-width:950px;
  margin:auto;
- padding:15px;
+ padding:14px;
 }
 
 .panel{
  background:white;
- padding:15px;
+ padding:16px;
  border-radius:14px;
  margin-bottom:15px;
  box-shadow:0 3px 12px #0000000a;
 }
 
+h3{font-size:15px;margin:0 0 14px}
+
 .filters{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:10px;
+ grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+ gap:12px;
 }
 
 label{
  display:block;
  font-size:12px;
- margin-bottom:7px;
- color:#475569;
  font-weight:bold;
+ color:#475569;
+ margin-bottom:7px;
 }
 
 input,select{
@@ -65,9 +67,7 @@ input,select{
  outline:none;
 }
 
-input:focus,select:focus{
- border-color:#2563eb;
-}
+input:focus,select:focus{border-color:#2563eb}
 
 button{
  border:0;
@@ -81,147 +81,166 @@ button{
 
 .primary{background:#173b63;color:white}
 .secondary{background:#e2e8f0;color:#1e293b}
-.success{background:#dcfce7;color:#166534}
+.green-btn{background:#dcfce7;color:#166534}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
 
-.actions{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- margin-top:12px;
-}
-
-.stats{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:10px;
- margin-bottom:15px;
-}
-
-.stat{
- background:white;
- padding:14px 8px;
- border-radius:12px;
+#message{
  text-align:center;
- box-shadow:0 2px 9px #00000008;
+ padding:12px;
+ font-size:13px;
+ color:#64748b;
 }
 
-.stat strong{
- display:block;
- font-size:23px;
- margin-bottom:5px;
+.error{color:#dc2626!important}
+
+.results-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin-bottom:12px;
 }
 
-.stat span{font-size:11px;color:#64748b}
+.results-title h3{margin:0}
 
-.stat.green strong{color:#16a34a}
-.stat.red strong{color:#dc2626}
-.stat.yellow strong{color:#ca8a04}
-.stat.blue strong{color:#2563eb}
-
-.student-grid{
+.student-list{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
- gap:15px;
+ gap:10px;
 }
 
-.student-card{
+.student-item{
  background:white;
- border-radius:15px;
- overflow:hidden;
- box-shadow:0 3px 13px #0000000b;
  border:1px solid #e2e8f0;
- break-inside:avoid;
-}
-
-.card-head{
- background:#173b63;
- color:white;
- padding:15px;
+ border-radius:12px;
+ padding:13px;
  display:flex;
  align-items:center;
- gap:12px;
+ gap:11px;
 }
 
 .avatar{
- width:46px;
- height:46px;
+ width:43px;
+ height:43px;
  border-radius:50%;
- background:#fff;
+ background:#e0ecfa;
  color:#173b63;
  display:flex;
  align-items:center;
  justify-content:center;
- font-size:20px;
+ font-size:19px;
  font-weight:bold;
  flex-shrink:0;
 }
 
 .student-info{flex:1;min-width:0}
-.student-info h3{
- font-size:15px;
- margin:0 0 6px;
-}
-.student-info p{
+.student-info strong{display:block;font-size:13px;margin-bottom:6px}
+.student-info small{display:block;font-size:11px;color:#64748b;line-height:1.8}
+
+.view-btn{
+ background:#173b63;
+ color:white;
+ padding:10px 12px;
+ white-space:nowrap;
  font-size:11px;
+}
+
+.empty{
+ background:white;
+ border-radius:12px;
+ padding:25px 12px;
+ text-align:center;
+ color:#64748b;
+ font-size:13px;
+}
+
+.report-card{
+ background:white;
+ border-radius:15px;
+ overflow:hidden;
+ border:1px solid #e2e8f0;
+ box-shadow:0 3px 13px #0000000b;
+ margin-top:15px;
+}
+
+.card-head{
+ background:#173b63;
+ color:white;
+ padding:17px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.card-head .avatar{
+ background:white;
+ color:#173b63;
+ width:50px;
+ height:50px;
+}
+
+.student-info h4{
+ margin:0 0 6px;
+ font-size:15px;
+}
+
+.student-info p{
  margin:0;
  color:#dbeafe;
+ font-size:11px;
+}
+
+.card-body{padding:15px}
+
+.percent-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:10px;
+ font-size:12px;
+ color:#64748b;
 }
 
 .percent{
- background:#dcfce7;
- color:#166534;
- padding:7px 9px;
- border-radius:8px;
- font-size:12px;
+ font-size:23px;
+ color:#16a34a;
  font-weight:bold;
- white-space:nowrap;
-}
-
-.card-body{padding:14px}
-
-.attendance-title{
- font-size:12px;
- color:#64748b;
- margin-bottom:10px;
 }
 
 .progress{
- width:100%;
- height:9px;
+ height:10px;
  background:#e2e8f0;
  border-radius:20px;
  overflow:hidden;
- margin-bottom:15px;
+ margin-bottom:17px;
 }
 
 .progress-bar{
  height:100%;
  background:#16a34a;
- border-radius:20px;
 }
 
 .numbers{
  display:grid;
  grid-template-columns:repeat(4,1fr);
- gap:6px;
- text-align:center;
+ gap:7px;
 }
 
 .number-box{
- padding:10px 3px;
- border-radius:9px;
+ text-align:center;
+ padding:12px 3px;
  background:#f8fafc;
+ border-radius:10px;
 }
 
 .number-box strong{
  display:block;
- font-size:20px;
+ font-size:22px;
  margin-bottom:5px;
 }
 
 .number-box span{
- font-size:10px;
  color:#64748b;
+ font-size:10px;
 }
 
 .present strong{color:#16a34a}
@@ -231,57 +250,41 @@ button{
 
 .details{
  border-top:1px solid #e2e8f0;
- margin-top:14px;
+ margin-top:15px;
  padding-top:12px;
 }
 
 .detail-row{
  display:flex;
  justify-content:space-between;
- gap:10px;
+ gap:8px;
  font-size:12px;
- margin:9px 0;
+ margin:11px 0;
 }
 
 .detail-row span:first-child{color:#64748b}
 
+.notice{
+ padding:12px;
+ border-radius:9px;
+ background:#eff6ff;
+ color:#1e40af;
+ font-size:11px;
+ line-height:1.9;
+ margin-top:14px;
+}
+
 .no-record{
  background:#fff7ed;
  color:#9a3412;
- padding:10px;
+ padding:12px;
  border-radius:9px;
- font-size:11px;
+ font-size:12px;
+ text-align:center;
  margin-top:12px;
- text-align:center;
 }
 
-.status{
- padding:5px 9px;
- border-radius:20px;
- font-size:11px;
- font-weight:bold;
-}
-
-.good{background:#dcfce7;color:#166534}
-.medium{background:#fef3c7;color:#92400e}
-.bad{background:#fee2e2;color:#991b1b}
-
-#message{
- text-align:center;
- padding:15px;
- font-size:13px;
- color:#475569;
-}
-
-#message.error{color:#dc2626}
-
-.empty{
- background:white;
- border-radius:12px;
- padding:30px 15px;
- text-align:center;
- color:#64748b;
-}
+.hidden{display:none!important}
 
 footer{
  text-align:center;
@@ -290,20 +293,19 @@ footer{
  font-size:11px;
 }
 
-@media(max-width:500px){
- .stats{grid-template-columns:repeat(2,1fr)}
- .student-grid{grid-template-columns:1fr}
- .container{padding:10px}
+@media(max-width:480px){
+ .student-item{align-items:flex-start;flex-wrap:wrap}
+ .view-btn{margin-right:54px}
+ .numbers{grid-template-columns:repeat(2,1fr)}
 }
 
 @media print{
  body{background:white}
  header{background:#173b63!important;color:white!important}
- .filters-panel,.actions,footer{display:none!important}
- .container{max-width:none;padding:5px}
- .student-grid{grid-template-columns:repeat(2,1fr);gap:10px}
- .student-card{box-shadow:none;border:1px solid #ccc}
- .stat{box-shadow:none;border:1px solid #ddd}
+ .search-panel,.student-list-section,.actions,
+ footer,#message,.back-btn{display:none!important}
+ .container{padding:0}
+ .report-card{box-shadow:none;border:1px solid #ccc}
 }
 </style>
 </head>
@@ -312,13 +314,15 @@ footer{
 
 <header>
  <h2>احمدزي عالي لېسه</h2>
- <p>د زده‌کوونکو د حاضري تفصیلي راپور</p>
+ <p>د زده‌کوونکو د حاضري انفرادي راپور</p>
 </header>
 
 <div class="container">
 
- <div class="panel filters-panel">
-  <h3 style="margin-top:0;font-size:15px">د راپور تنظیمات</h3>
+ <!-- د زده کوونکو فلټر -->
+ <div class="panel search-panel">
+
+  <h3>د زده‌کوونکي لټون او فلټر</h3>
 
   <div class="filters">
 
@@ -330,72 +334,81 @@ footer{
    </div>
 
    <div>
-    <label>د راپور موده</label>
-    <select id="period">
-     <option value="month">روانه میاشت</option>
-     <option value="year">روان کال</option>
-     <option value="all">ټول راپورونه</option>
-     <option value="custom">د ټاکلو نېټو راپور</option>
+    <label>د لټون ډول</label>
+    <select id="searchType">
+     <option value="all">ټول معلومات</option>
+     <option value="name">د زده‌کوونکي نوم</option>
+     <option value="father">د پلار نوم</option>
+     <option value="code">د زده‌کوونکي کوډ</option>
+     <option value="id">د زده‌کوونکي ID</option>
     </select>
    </div>
 
    <div>
-    <label>له نېټې</label>
-    <input type="date" id="startDate">
-   </div>
-
-   <div>
-    <label>تر نېټې</label>
-    <input type="date" id="endDate">
-   </div>
-
-   <div>
-    <label>د زده‌کوونکي لټون</label>
-    <input type="search" id="searchInput" placeholder="نوم یا کوډ ولیکئ">
+    <label>د زده‌کوونکي معلومات ولیکئ</label>
+    <input
+     id="searchInput"
+     type="search"
+     placeholder="نوم، کوډ، ID یا د پلار نوم..."
+    >
    </div>
 
   </div>
 
   <div class="actions">
-   <button class="primary" onclick="loadReport()">راپور ښکاره کړه</button>
-   <button class="secondary" onclick="resetFilters()">فلټر پاک کړه</button>
-   <button class="success" onclick="window.print()">راپور چاپ کړه</button>
+   <button class="primary" onclick="searchStudents()">
+    زده‌کوونکي پیدا کړه
+   </button>
+
+   <button class="secondary" onclick="resetSearch()">
+    فلټر پاک کړه
+   </button>
   </div>
+
  </div>
 
- <div class="stats">
-  <div class="stat blue">
-   <strong id="totalStudents">0</strong>
-   <span>ټول زده‌کوونکي</span>
+ <div id="message">د معلوماتو ترلاسه کولو په حال کې...</div>
+
+ <!-- د زده کوونکو د لټون پایلې -->
+ <div class="panel student-list-section">
+
+  <div class="results-title">
+   <h3>د لټون پایلې</h3>
+   <span id="resultCount" style="font-size:11px;color:#64748b">
+    ۰ زده‌کوونکي
+   </span>
   </div>
 
-  <div class="stat green">
-   <strong id="totalPresent">0</strong>
-   <span>ټولې حاضرۍ</span>
+  <div id="studentList" class="student-list">
   </div>
 
-  <div class="stat red">
-   <strong id="totalAbsent">0</strong>
-   <span>ټولې غیرحاضرۍ</span>
-  </div>
-
-  <div class="stat yellow">
-   <strong id="totalLate">0</strong>
-   <span>ټولې ناوختۍ</span>
-  </div>
  </div>
 
- <div id="message">د معلوماتو د ترلاسه کولو په حال کې...</div>
+ <!-- د یوه زده کوونکي راپور -->
+ <div id="reportSection" class="hidden">
 
- <div id="studentGrid" class="student-grid"></div>
+  <div class="actions">
+   <button class="secondary back-btn" onclick="backToSearch()">
+    ← بېرته لټون ته
+   </button>
+
+   <button class="green-btn" onclick="window.print()">
+    راپور چاپ کړه
+   </button>
+  </div>
+
+  <div id="studentReport"></div>
+
+ </div>
 
 </div>
 
 <footer>
- احمدزي ښوونځی | د زده‌کوونکو د حاضري مدیریت سیستم
+ احمدزي ښوونځی | د حاضري مدیریت سیستم
 </footer>
 
 <script>
+
 const SUPABASE_URL =
 "https://oaxmnfnaqhdvnykawvyh.supabase.co";
 
@@ -405,32 +418,15 @@ const SUPABASE_KEY =
 const API = SUPABASE_URL + "/rest/v1/";
 
 const HEADERS = {
- "apikey": SUPABASE_KEY,
- "Authorization": "Bearer " + SUPABASE_KEY,
- "Content-Type": "application/json"
+ "apikey":SUPABASE_KEY,
+ "Authorization":"Bearer "+SUPABASE_KEY,
+ "Content-Type":"application/json"
 };
 
-let students = [];
-let classes = [];
-let attendanceRows = [];
-let filteredStudents = [];
-
-function todayString(){
- const d = new Date();
- const local = new Date(d.getTime()-d.getTimezoneOffset()*60000);
- return local.toISOString().slice(0,10);
-}
-
-function setDefaultDates(){
- const today = todayString();
- const d = new Date();
- d.setDate(1);
- const first = new Date(d.getTime()-d.getTimezoneOffset()*60000)
-   .toISOString().slice(0,10);
-
- document.getElementById("startDate").value=first;
- document.getElementById("endDate").value=today;
-}
+let students=[];
+let classes=[];
+let attendanceRows=[];
+let selectedStudent=null;
 
 function showMessage(message,error=false){
  const el=document.getElementById("message");
@@ -438,22 +434,31 @@ function showMessage(message,error=false){
  el.className=error?"error":"";
 }
 
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ })[c]);
+}
+
 async function apiGet(table,query){
- const url=API+table+"?"+query;
- const response=await fetch(url,{
-  method:"GET",
+ const response=await fetch(API+table+"?"+query,{
   headers:HEADERS
  });
 
  if(!response.ok){
-  const error=await response.text();
-  throw new Error(table+" : "+error);
+  throw new Error(table+": "+await response.text());
  }
 
  return await response.json();
 }
 
+// د ټولګیو ترلاسه کول
 async function loadClasses(){
+
  classes=await apiGet(
   "classes",
   "select=id,code,name,grade&order=id.asc"
@@ -467,53 +472,40 @@ async function loadClasses(){
   const option=document.createElement("option");
   option.value=c.name||c.code;
   option.textContent=c.name||c.code;
-  option.dataset.code=c.code||"";
   select.appendChild(option);
  });
+
 }
 
+// د زده کوونکو ترلاسه کول
 async function loadStudents(){
+
  students=await apiGet(
   "students",
   "select=id,code,name,father,class,is_active&order=id.asc"
  );
 
  students=students.filter(s=>s.is_active!==false);
+
 }
 
+// د حاضري ریکارډونه ترلاسه کول
 async function loadAttendance(){
+
  attendanceRows=[];
 
- const start=document.getElementById("startDate").value;
- const end=document.getElementById("endDate").value;
- const period=document.getElementById("period").value;
+ const query=
+  "select=attendance_id,attendance_date,student_id,student_name,father_name,class,status"+
+  "&order=attendance_date.desc";
 
- let query="select=attendance_id,attendance_date,student_id,student_name,father_name,class,subject,status";
-
- if(period!=="all"){
-  if(!start||!end){
-   throw new Error("مهرباني وکړئ د راپور نېټې وټاکئ.");
-  }
-
-  if(start>end){
-   throw new Error("د پیل نېټه باید د پای نېټې څخه مخکې وي.");
-  }
-
-  query+="&attendance_date=gte."+start;
-  query+="&attendance_date=lte."+end;
- }
-
- query+="&order=attendance_date.desc";
-
- // د 1000 ریکارډونو په برخو کې د معلوماتو ترلاسه کول
  let offset=0;
  const limit=1000;
 
  while(true){
+
   const response=await fetch(
    API+"attendance_report?"+query,
    {
-    method:"GET",
     headers:{
      ...HEADERS,
      "Range":offset+"-"+(offset+limit-1),
@@ -532,125 +524,233 @@ async function loadAttendance(){
 
   attendanceRows.push(...batch);
 
-  if(batch.length<limit) break;
+  if(batch.length<limit)break;
 
   offset+=limit;
  }
+
 }
 
-function normalizeStatus(status){
- return String(status||"").trim().toLowerCase();
-}
+// د زده کوونکو لټون
+function searchStudents(){
 
-function makeSummary(student){
- const rows=attendanceRows.filter(a=>
-  Number(a.student_id)===Number(student.id)
- );
+ const classValue=
+  document.getElementById("classFilter").value;
 
- let present=0;
- let absent=0;
- let late=0;
+ const type=
+  document.getElementById("searchType").value;
 
- rows.forEach(row=>{
-  const status=normalizeStatus(row.status);
-
-  if(status==="حاضر" || status==="present"){
-   present++;
-  }
-  else if(status==="غیرحاضر" || status==="غیر حاضر" ||
-          status==="absent"){
-   absent++;
-  }
-  else if(status==="ناوخته" || status==="late"){
-   late++;
-  }
- });
-
- const total=rows.length;
-
- const percent=total
-  ? Math.round((present/total)*1000)/10
-  : 0;
-
- return {
-  present,
-  absent,
-  late,
-  total,
-  percent,
-  rows
- };
-}
-
-function getPeriodText(){
- const period=document.getElementById("period").value;
-
- if(period==="month") return "روانه میاشت";
- if(period==="year") return "روان کال";
- if(period==="all") return "ټولې ثبت شوې نېټې";
- return "ټاکلې نېټې";
-}
-
-function renderReport(){
- const classValue=document.getElementById("classFilter").value;
- const search=document.getElementById("searchInput")
+ const search=
+  document.getElementById("searchInput")
   .value.trim().toLowerCase();
 
- filteredStudents=students.filter(s=>{
-  const classMatch=!classValue ||
+ const results=students.filter(s=>{
+
+  let classMatch=!classValue ||
    s.class===classValue ||
    classes.some(c=>
     c.name===classValue &&
     (s.class===c.code || s.class===c.name)
    );
 
-  const searchMatch=!search ||
-   String(s.name||"").toLowerCase().includes(search) ||
-   String(s.code||"").toLowerCase().includes(search);
+  let searchMatch=true;
 
-  return classMatch && searchMatch;
+  if(search){
+
+   const fields={
+    name:String(s.name||"").toLowerCase(),
+    father:String(s.father||"").toLowerCase(),
+    code:String(s.code||"").toLowerCase(),
+    id:String(s.id||"").toLowerCase()
+   };
+
+   if(type==="all"){
+    searchMatch=
+     fields.name.includes(search)||
+     fields.father.includes(search)||
+     fields.code.includes(search)||
+     fields.id.includes(search);
+   }
+   else{
+    searchMatch=fields[type].includes(search);
+   }
+
+  }
+
+  return classMatch&&searchMatch;
+
  });
 
- const grid=document.getElementById("studentGrid");
- grid.innerHTML="";
+ renderStudentList(results);
 
- let sumPresent=0;
- let sumAbsent=0;
- let sumLate=0;
+ document.getElementById("reportSection")
+  .classList.add("hidden");
 
- filteredStudents.forEach(student=>{
-  const data=makeSummary(student);
+ document.querySelector(".student-list-section")
+  .classList.remove("hidden");
 
-  sumPresent+=data.present;
-  sumAbsent+=data.absent;
-  sumLate+=data.late;
+}
 
-  let percentClass="good";
+// د لټون پایلې
+function renderStudentList(list){
 
-  if(data.percent<50) percentClass="bad";
-  else if(data.percent<80) percentClass="medium";
+ const container=document.getElementById("studentList");
 
-  const initial=(student.name||"؟").trim().charAt(0);
+ container.innerHTML="";
 
-  const card=document.createElement("div");
-  card.className="student-card";
+ document.getElementById("resultCount").textContent=
+  list.length+" زده‌کوونکي";
 
-  card.innerHTML=`
+ if(list.length===0){
+
+  container.innerHTML=`
+   <div class="empty">
+    د ټاکلو معلوماتو مطابق زده‌کوونکی پیدا نه شو.
+   </div>
+  `;
+
+  return;
+ }
+
+ list.forEach(student=>{
+
+  const item=document.createElement("div");
+  item.className="student-item";
+
+  item.innerHTML=`
+   <div class="avatar">
+    ${escapeHTML((student.name||"؟").charAt(0))}
+   </div>
+
+   <div class="student-info">
+    <strong>${escapeHTML(student.name||"بې نومه")}</strong>
+    <small>
+     د پلار نوم: ${escapeHTML(student.father||"—")}<br>
+     صنف: ${escapeHTML(student.class||"—")}<br>
+     کوډ: ${escapeHTML(student.code||"—")} |
+     ID: ${escapeHTML(student.id)}
+    </small>
+   </div>
+
+   <button class="view-btn">راپور وګوره</button>
+  `;
+
+  item.querySelector("button").addEventListener(
+   "click",()=>showStudentReport(student)
+  );
+
+  container.appendChild(item);
+
+ });
+
+}
+
+// د حاضري حالت پېژندل
+function getStatus(status){
+
+ const s=String(status||"").trim().toLowerCase();
+
+ if(s==="حاضر"||s==="present")return "present";
+
+ if(s==="غیرحاضر"||s==="غیر حاضر"||s==="absent")
+  return "absent";
+
+ if(s==="ناوخته"||s==="late")return "late";
+
+ return "other";
+}
+
+// د یوې ورځې یوازې یو ریکارډ حسابول
+function makeSummary(student){
+
+ const rows=attendanceRows.filter(a=>
+  Number(a.student_id)===Number(student.id)
+ );
+
+ const days=new Map();
+
+ rows.forEach(row=>{
+
+  if(!row.attendance_date)return;
+
+  const date=String(row.attendance_date).slice(0,10);
+
+  if(!days.has(date)){
+   days.set(date,getStatus(row.status));
+  }
+
+ });
+
+ let present=0;
+ let absent=0;
+ let late=0;
+ let other=0;
+
+ days.forEach(status=>{
+
+  if(status==="present")present++;
+  else if(status==="absent")absent++;
+  else if(status==="late")late++;
+  else other++;
+
+ });
+
+ const total=days.size;
+
+ const percent=total
+  ?Math.round(present/total*1000)/10
+  :0;
+
+ return{
+  present,
+  absent,
+  late,
+  other,
+  total,
+  percent
+ };
+
+}
+
+// د زده کوونکي انفرادي راپور
+function showStudentReport(student){
+
+ selectedStudent=student;
+
+ const data=makeSummary(student);
+
+ let percentClass="good";
+
+ if(data.percent<50)percentClass="bad";
+ else if(data.percent<80)percentClass="medium";
+
+ const report=document.getElementById("studentReport");
+
+ report.innerHTML=`
+
+  <div class="report-card">
+
    <div class="card-head">
-    <div class="avatar">${escapeHTML(initial)}</div>
 
-    <div class="student-info">
-     <h3>${escapeHTML(student.name||"بې نومه زده‌کوونکی")}</h3>
-     <p>صنف: ${escapeHTML(student.class||"—")}</p>
+    <div class="avatar">
+     ${escapeHTML((student.name||"؟").charAt(0))}
     </div>
 
-    <div class="percent">${data.percent}%</div>
+    <div class="student-info">
+     <h4>${escapeHTML(student.name||"بې نومه زده‌کوونکی")}</h4>
+     <p>
+      صنف: ${escapeHTML(student.class||"—")}
+      | ID: ${escapeHTML(student.id)}
+     </p>
+    </div>
+
    </div>
 
    <div class="card-body">
 
-    <div class="attendance-title">
-     د حاضري ټولیزه کچه
+    <div class="percent-row">
+     <span>د حاضري سلنه</span>
+     <strong class="percent">${data.percent}%</strong>
     </div>
 
     <div class="progress">
@@ -662,27 +762,32 @@ function renderReport(){
 
      <div class="number-box present">
       <strong>${data.present}</strong>
-      <span>حاضر</span>
+      <span>حاضرې ورځې</span>
      </div>
 
      <div class="number-box absent">
       <strong>${data.absent}</strong>
-      <span>غیرحاضر</span>
+      <span>غیرحاضرې ورځې</span>
      </div>
 
      <div class="number-box late">
       <strong>${data.late}</strong>
-      <span>ناوخته</span>
+      <span>ناوخته ورځې</span>
      </div>
 
      <div class="number-box total">
       <strong>${data.total}</strong>
-      <span>ټولې ورځې</span>
+      <span>د حاضري ثبت شوې ورځې</span>
      </div>
 
     </div>
 
     <div class="details">
+
+     <div class="detail-row">
+      <span>د زده‌کوونکي نوم</span>
+      <strong>${escapeHTML(student.name||"—")}</strong>
+     </div>
 
      <div class="detail-row">
       <span>د پلار نوم</span>
@@ -695,136 +800,111 @@ function renderReport(){
      </div>
 
      <div class="detail-row">
-      <span>د راپور موده</span>
-      <strong>${getPeriodText()}</strong>
+      <span>د ټولګي نوم</span>
+      <strong>${escapeHTML(student.class||"—")}</strong>
      </div>
 
      <div class="detail-row">
       <span>د حاضري وضعیت</span>
-      <span class="status ${percentClass}">
+      <strong class="status ${percentClass}">
        ${data.total===0?"حاضري نشته":
-         data.percent>=80?"ښه":
-         data.percent>=50?"منځنی":"کم"}
-      </span>
+        data.percent>=80?"ښه":
+        data.percent>=50?"منځنی":"کم"}
+      </strong>
      </div>
 
-     ${data.total===0?
-      '<div class="no-record">په دې موده کې د دې زده‌کوونکي حاضري نه ده ثبت شوې.</div>'
-      :''}
-
     </div>
+
+    ${data.total===0?
+     '<div class="no-record">د دې زده‌کوونکي لپاره د حاضري ثبت شوې ورځې نشته.</div>'
+     :''}
+
+    <div class="notice">
+     یادونه: یوازې هغه ځانګړې نېټې حسابېږي چې د دې زده‌کوونکي لپاره حاضري پکې ثبت شوې وي.
+     د یوې ورځې تکراري ریکارډونه دوه ځله نه شمېرل کېږي.
+     ${data.other>0?
+      " د نامعلوم وضعیت ورځې: "+data.other+"."
+      :""}
+    </div>
+
    </div>
-  `;
 
-  grid.appendChild(card);
- });
+  </div>
+ `;
 
- document.getElementById("totalStudents").textContent=
-  filteredStudents.length;
+ document.querySelector(".student-list-section")
+  .classList.add("hidden");
 
- document.getElementById("totalPresent").textContent=
-  sumPresent;
+ document.getElementById("reportSection")
+  .classList.remove("hidden");
 
- document.getElementById("totalAbsent").textContent=
-  sumAbsent;
-
- document.getElementById("totalLate").textContent=
-  sumLate;
-
- if(filteredStudents.length===0){
-  grid.innerHTML=`
-   <div class="empty">
-    د ټاکل شوو شرایطو مطابق زده‌کوونکي ونه موندل شول.
-   </div>
-  `;
- }
-
- showMessage(
-  "راپور چمتو شو. د زده‌کوونکو شمېر: "+filteredStudents.length
- );
 }
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
- })[char]);
+// بېرته لټون ته
+function backToSearch(){
+
+ document.getElementById("reportSection")
+  .classList.add("hidden");
+
+ document.querySelector(".student-list-section")
+  .classList.remove("hidden");
+
 }
 
-async function loadReport(){
- try{
-  showMessage("معلومات ترلاسه کېږي...");
-  document.getElementById("studentGrid").innerHTML="";
+// فلټر پاکول
+function resetSearch(){
 
-  await loadAttendance();
-  renderReport();
-
- }catch(error){
-  console.error(error);
-  showMessage("ستونزه: "+error.message,true);
- }
-}
-
-function resetFilters(){
  document.getElementById("classFilter").value="";
+ document.getElementById("searchType").value="all";
  document.getElementById("searchInput").value="";
- document.getElementById("period").value="month";
- setDefaultDates();
- loadReport();
+
+ searchStudents();
+
 }
 
-function updatePeriod(){
- const period=document.getElementById("period").value;
- const start=document.getElementById("startDate");
- const end=document.getElementById("endDate");
-
- const today=todayString();
- const now=new Date();
-
- if(period==="month"){
-  now.setDate(1);
-  start.value=new Date(
-   now.getTime()-now.getTimezoneOffset()*60000
-  ).toISOString().slice(0,10);
-  end.value=today;
- }
- else if(period==="year"){
-  start.value=now.getFullYear()+"-01-01";
-  end.value=today;
- }
- else if(period==="all"){
-  start.value="";
-  end.value="";
- }
-}
-
-document.getElementById("period").addEventListener(
- "change",updatePeriod
-);
-
-document.getElementById("searchInput").addEventListener(
- "input",renderReport
-);
-
+// د پیل برخه
 async function init(){
+
  try{
-  setDefaultDates();
-  showMessage("د ښوونځي معلومات ترلاسه کېږي...");
+
+  showMessage("معلومات ترلاسه کېږي...");
 
   await loadClasses();
   await loadStudents();
-  await loadReport();
+  await loadAttendance();
+
+  // په پیل کې ټول کارتونه نه ښودل کېږي
+  document.getElementById("studentList").innerHTML=`
+   <div class="empty">
+    د زده‌کوونکي نوم، کوډ یا ID ولیکئ او د لټون تڼۍ کېکاږئ.
+   </div>
+  `;
+
+  document.getElementById("resultCount").textContent="۰ زده‌کوونکي";
+
+  showMessage(
+   "سیستم چمتو دی. اوس زده‌کوونکی ولټوئ."
+  );
 
  }catch(error){
+
   console.error(error);
-  showMessage("د سیستم ستونزه: "+error.message,true);
+  showMessage("ستونزه: "+error.message,true);
+
  }
+
 }
 
+document.getElementById("searchInput")
+ .addEventListener("keydown",event=>{
+  if(event.key==="Enter")searchStudents();
+ });
+
+document.getElementById("classFilter")
+ .addEventListener("change",searchStudents);
+
 init();
+
 </script>
 
 </body>
